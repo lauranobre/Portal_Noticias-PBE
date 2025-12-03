@@ -1,0 +1,252 @@
+/*CORES DO PROJETO*/
+:root {
+  --azul-escuro: #1A2B4C;
+  --azul-medio: #334A75;
+  --cinza-escuro: #333333;
+  --cinza-medio: #777777;
+  --cinza-claro: #E5E5E5;
+  --branco: #FFFFFF;
+  --fonte-titulo: "Georgia", serif;
+  --fonte-texto: "Arial", sans-serif;
+}
+
+/*CONFIGURAÇÕES GERAIS*/
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cinza-claro);
+  font-family: var(--fonte-texto);
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/*CABEÇALHO*/
+header {
+  background-color: var(--azul-escuro);
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .logo {
+  height: 60px;
+}
+
+.page-nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.page-nav a {
+  text-decoration: none;
+  padding: 10px 24px;
+  background-color: var(--branco);
+  color: var(--azul-escuro);
+  font-weight: bold;
+  font-family: var(--fonte-titulo);
+  border-radius: 30px;
+  border: 2px solid var(--branco);
+  transition: 0.3s;
+}
+
+.page-nav a:hover {
+  background-color: var(--azul-medio);
+  border-color: var(--branco);
+  color: var(--branco);
+}
+
+/*BARRA DE TÍTULO*/
+.barra {
+  text-align: center;
+  padding: 25px 0 10px;
+}
+
+.barra h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  color: var(--cinza-escuro);
+  text-transform: uppercase;
+}
+
+/*BARRA DE PESQUISA*/
+.barra-pesquisa {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.barra-pesquisa input {
+  width: 300px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cinza-medio);
+}
+
+.barra-pesquisa button {
+  padding: 10px 16px;
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-left: 8px;
+}
+
+.barra-pesquisa button:hover {
+  background-color: var(--azul-medio);
+}
+
+/*HERO*/
+.hero {
+  text-align: center;
+  background-color: var(--branco);
+  padding: 40px 20px;
+  margin: 20px auto;
+  width: 90%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.hero img {
+  width: 80%;
+  border-radius: 12px;
+}
+
+.hero h1 {
+  font-family: var(--fonte-titulo);
+  color: var(--azul-escuro);
+}
+
+.hero p {
+  color: var(--cinza-escuro);
+  margin-top: 10px;
+}
+
+/*CARDS DAS NOTÍCIAS*/
+main {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  width: 95%;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.card-noticia {
+  background: var(--branco);
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card-noticia img {
+  width: 100%;
+  height: auto;
+  object-fit: cover; /* ou tire essa linha */
+}
+
+.card-noticia .conteudo {
+  padding: 15px;
+}
+
+.card-noticia h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--azul-escuro);
+}
+
+.card-noticia p {
+  color: var(--cinza-escuro);
+  font-size: 14px;
+}
+
+.card-noticia .botao {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 15px;
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: 0.3s;
+  font-family: var(--fonte-titulo);
+}
+
+.card-noticia .botao:hover {
+  background-color: var(--azul-medio);
+}
+
+/*SIDEBAR*/
+.sidebar {
+  background: transparent;
+}
+
+.sidebar section {
+  background-color: var(--branco);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.sidebar h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--azul-escuro);
+  margin-bottom: 10px;
+}
+
+.sidebar ul, .sidebar ol {
+  padding-left: 20px;
+  color: var(--cinza-escuro);
+}
+
+/*VÍDEO EM DESTAQUE */
+.video {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.video h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--azul-escuro);
+  margin-bottom: 15px;
+}
+
+.video-container {
+  width: 90%;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 56.25%; /* proporção 16:9 */
+  height: 0;
+  border-radius: 12px;
+  overflow: hidden; 
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/*RODAPÉ*/
+footer {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+footer p {
+  margin: 0;
+}

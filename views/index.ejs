@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style-index.css" />
+    <title>Portal Noticias</title>
+  </head>
+  <body>
+    <link rel="stylesheet" href="/css/style-index.css" />
+    <title>Portal Noticias</title>
+    <div class="container"></div>
+    <header>
+      <img src="logo.png" alt="imagem de logo" class="logo" />
+      <nav class="page-nav">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="noticia.html">Notícias</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="barra">
+      <div class="barra">
+        <h2>Início</h2>
+      </div>
+    </section>
+
+    <form action="/" method="GET" class="barra-pesquisa">
+      <input type="text" name="q" placeholder="Buscar notícias..." required />
+      <button type="submit">Pesquisar</button>
+    </form>
+
+    <main>
+      <article class="hero">
+        <img src="imagemHero.png" alt="imagem de destaque" class="logo" />
+        <h1>Bem-vindo ao Portal Notícias Hoje</h1>
+        <p>Seu portal confiável para as últimas notícias e atualizações.</p>
+      </article>
+
+      <!-- INÍCIO DO LOOP: Para cada notícia na lista... -->
+      <% noticias.forEach(function(item) { %>
+      <article class="card-noticia">
+        <!-- Lógica da Imagem: Se não tiver foto na API, usa uma padrão -->
+        <img
+          src="<%= item.urlToImage || '/img/padrao.jpg' %>"
+          alt="Imagem da notícia"
+          onerror="this.src='/img/padrao.jpg'"
+        />
+        <div class="conteudo">
+          <h3><%= item.title %></h3>
+          <!-- Descrição (limita caso venha vazio) -->
+          <p><%= item.description || 'Sem descrição disponível.' %></p>
+          <!-- Link para a notícia original -->
+          <a href="<%= item.url %>" target="_blank" class="botao"
+            >Ler Completa</a
+          >
+        </div>
+      </article>
+      <% }); %>
+      <!-- FIM DO LOOP -->
+
+<aside class="sidebar">
+        <section>
+          <h3>Categorias</h3>
+          <ul>
+            <li>Política</li>
+            <li>Tecnologia</li>
+            <li>Esportes</li>
+            <li>Política</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Mais Lidas</h3>
+          <ol>
+            <li>Amazon Cyber Monday deals still available to shop: The best final sales from Apple, Dyson, PlayStation and more are up to 70% off - Yahoo</li>
+            <li>Game Observations: 8 Takeaways From the Patriots Win Over the Giants on Monday Night Football in Week 13 - Official website of the New England Patriots</li>
+          </ol>
+        </section>
+      </aside>
+
+      <section class="video">
+        <h3>Vídeo em Destaque</h3>
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/-ZfHXOjjAfQ?si=pRfMLsklHR-Ivb_4&amp;start=1"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Portal de Notícias | Autora do Site: Laura Nobre.</p>
+    </footer>
+  </body>
+</html>
+  
